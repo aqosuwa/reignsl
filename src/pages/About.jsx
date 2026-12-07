@@ -22,13 +22,13 @@ export default function About() {
       <section className="ab-intro">
         <div className="wrap ab-intro-grid">
           <Reveal className="ab-collage">
-            <img className="c1" src={P('shop-owner')} alt="Shop owner at her counter" />
+            <img className="c1" src={P('shop-owner')} alt="Shop owner at his counter" />
             <img className="c2" src={P('installer-kneeling')} alt="Installer fitting a panel" />
             <img className="c3" src={P('cafe-owner')} alt="Café owner" />
             <img className="c4" src={P('rooftops-aerial')} alt="Rooftops in a residential area" />
           </Reveal>
           <Reveal>
-            <h2>Powering lives, empowering nations</h2>
+            <h1>Powering lives, empowering nations</h1>
             <p>REIGN is a parent company built on innovation, strategic partnerships, economic growth and global excellence. We start in Sierra Leone, and our first business, REIGN Energy, brings affordable lithium power to homes, shops and small businesses.</p>
             <div className="ab-feats">
               <div><b>Built to grow</b><span>One parent company, with room for new businesses over time.</span></div>

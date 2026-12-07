@@ -40,7 +40,7 @@ export default function Contact() {
         <div className="apply-info">
           <img className="apply-photo" src={asset('/assets/photos/meeting.jpg')} alt="People in a discussion" loading="lazy" />
           <p className="eyebrow gold">Contact</p>
-          <h2>Let&rsquo;s talk</h2>
+          <h1>Let&rsquo;s talk</h1>
           <p>Questions about the range, want to become a dealer or installer, or interested in investing? Send us a message and tell us which fits. We will reply by email.</p>
           <ul>
             <li>Replies by email, usually within a few working days</li>

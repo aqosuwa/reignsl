@@ -44,7 +44,7 @@ export default function Businesses() {
             </div>
           </Reveal>
 
-          <Reveal className="ab-head" style={{ marginTop: 80 }}><p className="eyebrow">What REIGN Energy does</p><h2>From the factory to your front door</h2></Reveal>
+          <Reveal className="ab-head" style={{ marginTop: 80 }}><p className="eyebrow">What REIGN Energy does</p><h2>Everything it takes, handled locally</h2></Reveal>
           <div className="bz-grid">
             {does.map(([t, d], i) => (
               <Reveal className="ab-card" key={t}>

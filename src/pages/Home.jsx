@@ -139,7 +139,7 @@ export default function Home() {
           </Reveal>
           <Reveal className="purpose-grid">
             {[
-              ['For shops', 'Keep the fridge, lights and card machine running through a power cut.', '/assets/photos/shop-owner.jpg', 'A shop owner in her shop', '/products'],
+              ['For shops', 'Keep the fridge, lights and card machine running through a power cut.', '/assets/photos/shop-owner.jpg', 'A shop owner in his shop', '/products'],
               ['For small businesses', 'Cafes, salons and workshops that cannot afford to stop when the grid does.', '/assets/photos/cafe-owner.jpg', 'A small business owner at work', '/products'],
             ].map(([t, d, img, alt, to]) => (
               <Link to={to} className="pc" key={t}>

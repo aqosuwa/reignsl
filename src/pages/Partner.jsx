@@ -55,7 +55,7 @@ function ApplyForm() {
             <li>Genuine products with local warranty</li>
             <li>Clear pricing and support</li>
           </ul>
-          <p className="apply-line">info@reignsl.com<br /><span>Starting in Freetown, Sierra Leone</span></p>
+          <p className="apply-line"><a href="mailto:info@reignsl.com">info@reignsl.com</a><br /><span>Starting in Freetown, Sierra Leone</span></p>
         </div>
         <form className="apply-form" onSubmit={submit} noValidate>
           <div className="role-seg" role="group" aria-label="I am a">

@@ -1197,3 +1197,23 @@ body{font-size:17px}
 @media (max-width:480px){.ft-bottom{flex-direction:column;gap:6px}}
 .ft-col a,.ft-brand a{text-decoration:none}
 @media (max-width:900px){.ft-col:last-child{grid-column:1/-1}}
+
+/* ===== Fix pass ===== */
+/* page titles that are now h1 keep their section heading look */
+.ab-intro h1{font-size:clamp(1.9rem,3.2vw,2.7rem);line-height:1.12;margin:0 0 18px;font-weight:800;letter-spacing:-.02em;text-transform:none;color:var(--green)}
+.contact2 .apply-info h1{font-size:clamp(1.9rem,3vw,2.6rem);line-height:1.1;margin:10px 0 16px;font-weight:800;letter-spacing:-.02em;text-transform:none;color:var(--green)}
+/* accent words in headings: green, never italic */
+h1 em,h2 em,h3 em{font-style:normal;color:var(--gold)}
+/* text links: one underline, only as wide as the text */
+.textlink{text-decoration:none;align-self:flex-start;display:inline-block}
+/* commitment cards match the shared card style */
+.pillar{border-top:1px solid var(--card-line,rgba(14,36,23,.09))!important;border-radius:var(--card-r,16px)!important}
+/* contact: social icons sit under the email line */
+.apply-info .social{order:4}
+/* home hero stats: tidy three-column row on phones */
+@media (max-width:900px){
+  .hero3-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0}
+  .hero3-stats>div,.hero3-stats>div:first-child{padding:0 12px;border-left:1px solid rgba(14,36,23,.18)}
+  .hero3-stats>div:first-child{padding-left:0;border-left:0}
+  .hero3-stats dd{overflow-wrap:break-word}
+}
