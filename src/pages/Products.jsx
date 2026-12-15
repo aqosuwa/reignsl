@@ -2,6 +2,7 @@ import { asset } from '../asset.js'
 import { useState } from 'react'
 import Reveal from '../components/Reveal.jsx'
 import usePageMeta from '../components/usePageMeta.js'
+import Batteries from '../components/Batteries.jsx'
 import { PageHero, CTA } from '../components/Sections.jsx'
 
 const range = [
@@ -60,10 +61,11 @@ function RuntimeCalc() {
 }
 
 export default function Products() {
-  usePageMeta('The REIGN Power range', 'REIGN Power lithium generators: five sizes from 400 Wh to 15 kWh. Quiet, fuel-free battery power with a runtime estimator.')
+  usePageMeta('The REIGN Power range', 'REIGN Power lithium generators: five sizes from 400 Wh to 15 kWh. Quiet, fuel-free battery power with a runtime estimator, plus BICODI 5, 10 and 16 kWh batteries.')
   return (
     <>
       <PageHero image={asset('/assets/photos/panel-closeup.jpg')} alt="Solar panel being fitted on a roof" eyebrow="The range" title="REIGN" accent="Power" lead="Lithium generators in five sizes, from a phone charger to a workshop. No fuel, no noise, no fumes. We lead with Mini, Home and Plus; Business and Industrial are supplied to order after a site assessment." />
+      <Batteries />
       <section className="lg">
         <div className="wrap">
           <Reveal className="lg-card">

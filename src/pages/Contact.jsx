@@ -12,7 +12,8 @@ export default function Contact() {
   usePageMeta('Contact | REIGN', 'Get in touch with REIGN.')
   const [params] = useSearchParams()
   const initial = roles.includes(params.get('role')) ? params.get('role') : roles[0]
-  const [form, setForm] = useState({ name: '', email: '', role: initial, message: '' })
+  const product = (params.get('product') || '').slice(0, 60)
+  const [form, setForm] = useState({ name: '', email: '', role: initial, message: product ? `I would like a quote for the ${product}.` : '' })
   const [msg, setMsg] = useState('')
   const set = k => e => setForm(f => ({ ...f, [k]: e.target.value }))
 

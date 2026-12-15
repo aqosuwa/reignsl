@@ -1217,3 +1217,33 @@ h1 em,h2 em,h3 em{font-style:normal;color:var(--gold)}
   .hero3-stats>div:first-child{padding-left:0;border-left:0}
   .hero3-stats dd{overflow-wrap:break-word}
 }
+
+/* ===== Battery products (real photos) ===== */
+.batteries{padding:88px 0 40px}
+.bt-head{max-width:680px;margin-bottom:40px}
+.bt-head h2{margin-bottom:14px}
+.bt-head>p:last-child{color:#4b5a51}
+.bt-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.bt{display:flex;flex-direction:column;background:#fff;border:1px solid var(--card-line);border-radius:var(--card-r);box-shadow:var(--card-shadow);padding:22px}
+.bt-stage{border-radius:12px;background:radial-gradient(ellipse at 50% 35%,#e9f0eb,#d3dfd7);padding:20px}
+.bt-stage img{width:100%;height:auto;aspect-ratio:1;object-fit:contain;filter:drop-shadow(0 16px 16px rgba(14,36,23,.2))}
+.bt-views{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:10px 0 24px}
+.bt-views button{padding:5px;border:1px solid var(--card-line);border-radius:8px;background:#e3ebe6;cursor:pointer;transition:border-color .2s}
+.bt-views button:hover{border-color:var(--gold)}
+.bt-views button.on{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold)}
+.bt-views button:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+.bt h3{font-size:1.45rem;margin:0 0 6px;letter-spacing:-.01em}
+.bt-use{margin:0 0 18px;color:#5d6b63;font-size:1rem;line-height:1.55}
+.bt-spec{display:flex;justify-content:space-between;align-items:baseline;margin:auto 0 18px;padding:12px 0;border-top:1px solid var(--card-line);border-bottom:1px solid var(--card-line)}
+.bt-spec dt{font-size:.72rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#66736b}
+.bt-spec dd{font-size:1.7rem;font-weight:800;letter-spacing:-.02em;color:var(--green)}
+.bt-spec small{font-size:.9rem;font-weight:600;color:#66736b}
+.bt .pr-tags{margin:0 0 22px}
+.bt .btn{text-align:center}
+.batteries .source{margin-top:20px}
+@media (max-width:900px){
+  .batteries{padding:52px 0 16px}
+  .bt-head{margin-bottom:26px}
+  .bt-grid{grid-template-columns:minmax(0,1fr);max-width:520px;margin-inline:auto}
+  .bt{padding:18px}
+}
