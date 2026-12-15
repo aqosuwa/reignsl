@@ -5,12 +5,12 @@ import { NavLink, Link, useLocation } from 'react-router-dom'
 const links = [
   ['/', 'Home'],
   ['/about', 'About'],
-  ['/businesses', 'Businesses'],
-  ['/energy', 'REIGN Energy'],
+  ['/products', 'Products'],
+  ['/energy', 'How it works'],
   ['/partner', 'Partner'],
 ]
 
-const items = ['Powering Lives', 'Empowering Nations', 'REIGN Energy', 'Freetown', 'Bo', 'Kenema', 'Makeni', 'Sierra Leone first', 'West Africa next', 'Local warranty']
+const items = ['Powering Lives', 'Empowering Nations', 'Lithium batteries', 'Solar ready', 'Freetown', 'Bo', 'Kenema', 'Makeni', 'Sierra Leone first', 'West Africa next', 'Local warranty']
 
 export default function Header() {
   const [open, setOpen] = useState(false)
@@ -45,9 +45,9 @@ export default function Header() {
         </div>
       </div>
       <div className="wrap header-inner">
-        <Link to="/" className="brand" aria-label="REIGN home" onClick={close}>
+        <Link to="/" className="brand" aria-label="REIGN Energy home" onClick={close}>
           <img src={asset('/assets/reign-mark.jpg')} alt="" width="44" height="40" />
-          <span>REIGN</span>
+          <span className="brand-name">REIGN<small>Energy</small></span>
         </Link>
         <button className="nav-toggle" aria-label="Menu" aria-expanded={open} aria-controls="nav" onClick={() => setOpen(o => !o)}>
           <span /><span />

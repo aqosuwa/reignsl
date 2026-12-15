@@ -31,7 +31,7 @@ function ApplyForm() {
   const submit = async e => {
     e.preventDefault()
     if (!f.name || !/^\S+@\S+\.\S+$/.test(f.email)) { setMsg('Please add your name and a valid email.'); return }
-    const subject = `REIGN partnership: ${f.role}`
+    const subject = `REIGN Energy partnership: ${f.role}`
     const body = `${f.message}\n\nName: ${f.name}\nEmail: ${f.email}\nPhone: ${f.phone}\nBusiness: ${f.org}\nCity: ${f.city}\nI am a: ${f.role}`
     setMsg('Sending...')
     try {
@@ -48,7 +48,7 @@ function ApplyForm() {
         <div className="apply-info">
           <img className="apply-photo" src={asset('/assets/photos/handshake.jpg')} alt="Two business partners shaking hands" loading="lazy" />
           <p className="eyebrow gold">Partner with us</p>
-          <h2>Tell us how you want to work with REIGN</h2>
+          <h2>Tell us how you want to work with REIGN Energy</h2>
           <p>Share a few details and we will come back with next steps, usually within a few working days.</p>
           <ul>
             <li>Dealer and installer training</li>
@@ -70,7 +70,7 @@ function ApplyForm() {
             <label>City<select value={f.city} onChange={set('city')}>{cities.map(c => <option key={c}>{c}</option>)}</select></label>
           </div>
           <label>Business or organisation<input type="text" value={f.org} onChange={set('org')} placeholder="Shop, company or team name (optional)" /></label>
-          <label>Message<textarea rows="4" value={f.message} onChange={set('message')} placeholder="What would you like to do with REIGN?" /></label>
+          <label>Message<textarea rows="4" value={f.message} onChange={set('message')} placeholder="What would you like to do with REIGN Energy?" /></label>
           <button type="submit" className="btn">Send partnership request</button>
           <p className="form-msg" role="status">{msg}</p>
         </form>
@@ -80,10 +80,10 @@ function ApplyForm() {
 }
 
 export default function Partner() {
-  usePageMeta('Partner with REIGN', 'Customers, dealers, installers, investors and partners: work with REIGN.')
+  usePageMeta('Partner | REIGN Energy', 'Customers, dealers, installers, investors and partners: work with REIGN Energy.')
   return (
     <>
-      <PageHero image={asset('/assets/photos/panel-closeup.jpg')} alt="Solar panel being fitted on a roof" eyebrow="Partner with REIGN" title="Build" accent="with us" lead="Whether you want power for your shop, want to sell and install our systems, or want to invest, start here." />
+      <PageHero image={asset('/assets/photos/panel-closeup.jpg')} alt="Solar panel being fitted on a roof" eyebrow="Partner with REIGN Energy" title="Build" accent="with us" lead="Whether you want power for your shop, want to sell and install our systems, or want to invest, start here." />
       <section className="partner">
         <div className="wrap">
           <div className="cards three">

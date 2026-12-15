@@ -1,10 +1,9 @@
-import { Routes, Route } from 'react-router-dom'
+import { Routes, Route, Navigate } from 'react-router-dom'
 import Header from './components/Header.jsx'
 import Footer from './components/Footer.jsx'
 import ScrollManager from './components/ScrollManager.jsx'
 import Home from './pages/Home.jsx'
 import About from './pages/About.jsx'
-import Businesses from './pages/Businesses.jsx'
 import Energy from './pages/Energy.jsx'
 import Products from './pages/Products.jsx'
 import Partner from './pages/Partner.jsx'
@@ -20,7 +19,7 @@ export default function App() {
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/about" element={<About />} />
-          <Route path="/businesses" element={<Businesses />} />
+          <Route path="/businesses" element={<Navigate to="/" replace />} />
           <Route path="/energy" element={<Energy />} />
           <Route path="/products" element={<Products />} />
           <Route path="/partner" element={<Partner />} />

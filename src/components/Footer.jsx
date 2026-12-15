@@ -10,7 +10,7 @@ export default function Footer() {
           <div className="ft-brand">
             <Link to="/" className="brand light">
               <img src={asset('/assets/reign-mark.jpg')} alt="" width="40" height="36" />
-              <span>REIGN</span>
+              <span className="brand-name">REIGN<small>Energy</small></span>
             </Link>
             <p className="ft-tag">Powering Lives.<br />Empowering Nations.</p>
             <p className="ft-note">Sierra Leone first. West Africa next.</p>
@@ -18,13 +18,13 @@ export default function Footer() {
           <nav className="ft-col" aria-label="Company">
             <h4>Company</h4>
             <Link to="/about">About</Link>
-            <Link to="/businesses">Businesses</Link>
             <Link to="/partner">Partner with us</Link>
+            <Link to="/contact">Contact</Link>
           </nav>
-          <nav className="ft-col" aria-label="REIGN Energy">
-            <h4>REIGN Energy</h4>
-            <Link to="/energy">Overview</Link>
-            <Link to="/products">Power range</Link>
+          <nav className="ft-col" aria-label="Products">
+            <h4>Products</h4>
+            <Link to="/products">Batteries and generators</Link>
+            <Link to="/energy">How it works</Link>
             <Link to="/contact">Request a quote</Link>
           </nav>
           <div className="ft-col">
@@ -35,7 +35,7 @@ export default function Footer() {
           </div>
         </div>
         <div className="ft-bottom">
-          <p>&copy; {new Date().getFullYear()} REIGN. All rights reserved.</p>
+          <p>&copy; {new Date().getFullYear()} REIGN Energy. All rights reserved.</p>
           <p>Freetown &middot; Bo &middot; Kenema &middot; Makeni</p>
         </div>
       </div>

@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import Reveal from '../components/Reveal.jsx'
 import usePageMeta from '../components/usePageMeta.js'
+import { batteries, photo } from '../components/Batteries.jsx'
 import { CTA } from '../components/Sections.jsx'
 
 const WORK_PHOTOS = [
@@ -21,7 +22,7 @@ export default function Home() {
     const id = setInterval(() => setOn(i => (i + 1) % WORK_PHOTOS.length), 4200)
     return () => clearInterval(id)
   }, [hold])
-  usePageMeta('REIGN | Powering Lives. Empowering Nations.', 'REIGN is a company built on innovation, economic growth, strategic partnership and global excellence. REIGN Energy brings affordable lithium power to Sierra Leone first, West Africa next.')
+  usePageMeta('REIGN Energy | Powering Lives. Empowering Nations.', 'REIGN Energy supplies, installs and supports affordable lithium batteries and solar-ready power systems in Sierra Leone first, West Africa next.')
   return (
     <>
       <section className="hero2">
@@ -29,15 +30,15 @@ export default function Home() {
           <div className="hero4">
             <Reveal as="h1" className="hero4-h1">Powering <em>Lives.</em><br /><em>Empowering</em> Nations</Reveal>
             <Reveal className="hero3-copy hero4-body">
-              <p>REIGN is a Sierra Leone company built on innovation, partnerships and economic growth. Our first business, REIGN Energy, brings reliable lithium power to homes and businesses.</p>
+              <p>REIGN Energy is a Sierra Leone power company. We supply, install and look after lithium batteries that keep homes and businesses running when the grid goes off.</p>
               <div className="hero3-actions">
-                <Link to="/businesses" className="btn">Our businesses</Link>
+                <Link to="/products" className="btn">See our products</Link>
                 <Link to="/contact" className="btn btn-gold">Get in touch</Link>
-                <Link to="/about" className="circle-btn" aria-label="About REIGN">&#8599;</Link>
+                <Link to="/about" className="circle-btn" aria-label="About REIGN Energy">&#8599;</Link>
               </div>
               <dl className="hero3-stats">
-                <div><dt>4</dt><dd>pillars: innovation,<br />growth, partnership, excellence</dd></div>
-                <div><dt>1</dt><dd>business launching:<br />REIGN Energy</dd></div>
+                <div><dt>3</dt><dd>battery sizes:<br />5, 10 and 16 kWh</dd></div>
+                <div><dt>3</dt><dd>ways to charge:<br />grid, solar, generator</dd></div>
                 <div><dt>4</dt><dd>cities: Freetown, Bo,<br />Kenema, Makeni</dd></div>
               </dl>
             </Reveal>
@@ -51,18 +52,18 @@ export default function Home() {
       <section className="intro">
         <div className="wrap">
           <Reveal className="intro-head">
-            <h2>A company built to <em>power progress</em> across Africa</h2>
+            <h2>Power that stays on, <em>built for Sierra Leone</em></h2>
             <div>
-              <p>REIGN brings together innovation, strategic partnerships and local know-how to build businesses that create jobs and lift economies. We begin in Sierra Leone and grow across West Africa, one proven step at a time.</p>
-              <Link to="/about" className="textlink">About REIGN &rarr;</Link>
+              <p>REIGN Energy brings together proven lithium technology, trusted partners and local know-how to make reliable power affordable. We begin in Sierra Leone and grow across West Africa, one proven step at a time.</p>
+              <Link to="/about" className="textlink">About REIGN Energy &rarr;</Link>
             </div>
           </Reveal>
           <Reveal className="intro-grid">
             <div className="ic ic-dark">
-              <span className="ic-tag">Our first business</span>
-              <h3>REIGN Energy</h3>
+              <span className="ic-tag">Solar ready</span>
+              <h3>Lithium power</h3>
               <p>Rechargeable lithium power systems for homes, shops and small businesses, installed and looked after locally.</p>
-              <Link to="/energy" className="btn btn-gold btn-small">Explore REIGN Energy</Link>
+              <Link to="/energy" className="btn btn-gold btn-small">How it works</Link>
             </div>
             <div className="ic ic-photo">
               <img src={asset('/assets/photos/rooftops-aerial.jpg')} alt="Rooftops in a residential neighbourhood" />
@@ -78,23 +79,16 @@ export default function Home() {
 
       <section className="divs">
         <div className="wrap">
-          <Reveal className="ab-head"><p className="eyebrow">Our businesses</p><h2>What REIGN <em>does</em></h2></Reveal>
-          <Reveal className="divs-grid">
-            <Link to="/energy" className="div-card div-main">
-              <img src={asset('/assets/photos/panel-lift.jpg')} alt="A solar panel being lifted onto a roof" />
-              <div>
-                <span className="div-tag">Now launching</span>
-                <h3>REIGN Energy</h3>
-                <p>Affordable lithium battery systems from 400 Wh to 15 kWh, solar-ready, with installation, warranty and spare parts handled in Sierra Leone.</p>
-                <span className="div-go">Explore &rarr;</span>
-              </div>
-            </Link>
-            <div className="div-card div-next">
-              <span className="div-tag alt">Built to grow</span>
-              <h3>More to come</h3>
-              <p>REIGN is a parent company, so new businesses can be added over time. Each one will be listed here when it is ready.</p>
-              <Link to="/partner" className="textlink">Partner with REIGN &rarr;</Link>
-            </div>
+          <Reveal className="ab-head"><p className="eyebrow">Our products</p><h2>Batteries for <em>every size of need</em></h2></Reveal>
+          <Reveal className="hp-grid">
+            {batteries.map(b => (
+              <Link to="/products" className="div-card hp" key={b.id}>
+                <div className="bt-stage"><img src={photo(b.id, 0)} alt={`${b.name} battery`} width="900" height="900" /></div>
+                <h3>{b.name.replace(' kWh', '\u00a0kWh')}</h3>
+                <p>{b.use}</p>
+                <span className="div-go">See details &rarr;</span>
+              </Link>
+            ))}
           </Reveal>
         </div>
       </section>
@@ -107,7 +101,7 @@ export default function Home() {
               {[
                 ['Innovation', 'We choose proven technology and adapt it to how people really live and work here.', '/about'],
                 ['Strategic partnerships', 'We work with trusted manufacturers, dealers, installers and investors.', '/partner'],
-                ['Sourcing and supply', 'Quality-checked products, imported and cleared properly, then distributed through local dealers.', '/businesses'],
+                ['Sourcing and supply', 'Quality-checked products, imported and cleared properly, then distributed through local dealers.', '/about'],
                 ['Installation and aftercare', 'Qualified electricians, local warranty, spare parts and repairs.', '/energy'],
                 ['Training and local jobs', 'We grow technician skills and create work wherever we operate.', '/partner'],
               ].map(([t, d, to], i) => (
@@ -157,9 +151,9 @@ export default function Home() {
             </Link>
           </Reveal>
           <Reveal className="numbers">
-            <div><strong>5</strong><span>power sizes</span></div>
+            <div><strong>5</strong><span>generator sizes</span></div>
             <div><strong>3</strong><span>ways to charge: grid, solar, generator</span></div>
-            <div><strong>15 kWh</strong><span>largest standard system</span></div>
+            <div><strong>16 kWh</strong><span>largest battery</span></div>
             <div><strong>4</strong><span>cities: Freetown, Bo, Kenema, Makeni</span></div>
           </Reveal>
         </div>
@@ -173,11 +167,11 @@ export default function Home() {
           <Reveal>
             <h2>Questions <em>people ask</em></h2>
             {[
-              ['What is REIGN?', 'REIGN is a parent company built on innovation, economic growth, strategic partnerships and global excellence, starting in Sierra Leone.'],
-              ['What does REIGN Energy do?', 'It supplies, installs and looks after rechargeable lithium power systems for homes, shops and small businesses.'],
+              ['What does REIGN Energy do?', 'We supply, install and look after rechargeable lithium power systems for homes, shops and small businesses.'],
+              ['What size battery do I need?', 'It depends on what you want to run and for how long. We have 5, 10 and 16 kWh batteries. Tell us what you use and we will help you choose.'],
               ['Where do you work?', 'We start in Freetown, then Bo, Kenema and Makeni, with the rest of West Africa to follow.'],
               ['Do I need solar panels?', 'No. The batteries charge from the mains or a generator too. Panels can be added now or later.'],
-              ['Can I work with REIGN?', 'Yes. We are looking for dealers, installers, investors and partners. Use the Partner page to tell us how.'],
+              ['Can I work with REIGN Energy?', 'Yes. We are looking for dealers, installers, investors and partners. Use the Partner page to tell us how.'],
             ].map(([q, a]) => (
               <details key={q}><summary>{q}</summary><p>{a}</p></details>
             ))}

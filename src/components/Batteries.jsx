@@ -4,7 +4,7 @@ import { asset } from '../asset.js'
 import Reveal from './Reveal.jsx'
 
 // Views are the numbered files in public/assets/products/, in this order.
-const batteries = [
+export const batteries = [
   {
     id: '5kwh', name: 'REIGN Energy 5 kWh', kwh: 5,
     use: 'A slim wall-mounted battery with a clean, flat front.',
@@ -25,9 +25,11 @@ const batteries = [
   },
 ]
 
+export const photo = (id, i) => asset(`/assets/products/reign-energy-${id}-${i + 1}.webp`)
+
 function BatteryCard({ b }) {
   const [view, setView] = useState(0)
-  const src = i => asset(`/assets/products/reign-energy-${b.id}-${i + 1}.webp`)
+  const src = i => photo(b.id, i)
   return (
     <Reveal as="article" className="bt">
       <div className="bt-stage">

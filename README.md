@@ -1,6 +1,6 @@
-# REIGN website (ReignSL.com)
+# REIGN Energy website (ReignSL.com)
 
-React + Vite + React Router. Pages: Home, About, REIGN Energy, Range, Partner, Contact.
+React + Vite + React Router. Pages: Home, About, Products, How it works (`/energy`), Partner, Contact.
 
 ## Develop
     npm install

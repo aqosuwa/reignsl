@@ -20,10 +20,10 @@ const quality = [
 ]
 
 export default function Energy() {
-  usePageMeta('REIGN Energy | Power where it matters', 'REIGN Energy: affordable lithium generators and solar-ready power systems for homes, shops and businesses in Sierra Leone.')
+  usePageMeta('How it works | REIGN Energy', 'REIGN Energy: affordable lithium generators and solar-ready power systems for homes, shops and businesses in Sierra Leone.')
   return (
     <>
-      <PageHero image={asset('/assets/photos/panel-lift.jpg')} alt="Installer lifting a solar panel on a rooftop" eyebrow="REIGN Energy" title="Power where" accent="it matters" lead="Rechargeable, solar-ready lithium generators for homes, shops and businesses: battery power with no fuel, no noise and no fumes. Powering Lives. Empowering Nations." />
+      <PageHero image={asset('/assets/photos/panel-lift.jpg')} alt="Installer lifting a solar panel on a rooftop" eyebrow="How it works" title="Power where" accent="it matters" lead="Rechargeable, solar-ready lithium generators for homes, shops and businesses: battery power with no fuel, no noise and no fumes. Powering Lives. Empowering Nations." />
 
       <section className="energy">
         <div className="wrap">
@@ -51,7 +51,7 @@ export default function Energy() {
                 <span className="sc-label">Our answer</span>
                 <strong>3</strong>
                 <ul className="ways"><li>Grid</li><li>Solar</li><li>Generator</li></ul>
-                <small>ways to charge a REIGN system</small>
+                <small>ways to charge a REIGN Energy system</small>
               </div>
             </Reveal>
           </div>
@@ -74,7 +74,7 @@ export default function Energy() {
         <div className="wrap">
           <Reveal><h2 className="h2x">Why <em>lithium</em> beats a generator</h2></Reveal>
           <Reveal className="cmp">
-            <div className="cmp-row cmp-head"><span></span><span>REIGN lithium system</span><span>Petrol / diesel generator</span></div>
+            <div className="cmp-row cmp-head"><span></span><span>REIGN Energy system</span><span>Petrol / diesel generator</span></div>
             <div className="cmp-row"><span>Running cost</span><span>No fuel once installed</span><span>Fuel bought every week</span></div>
             <div className="cmp-row"><span>Noise</span><span>Silent</span><span>Loud, disturbs neighbours</span></div>
             <div className="cmp-row"><span>Maintenance</span><span>Almost none</span><span>Oil, filters, servicing</span></div>
@@ -121,7 +121,7 @@ export default function Energy() {
                 <div><b>Power Industrial</b><strong>15,360 Wh</strong><span>8,000 W</span></div>
               </div>
               <p className="hf-note">Industrial targets a 5 to 8 kW hybrid charging input and 4 to 8 kW of solar. Figures are design targets, not verified manufacturer models.</p>
-              <div className="hf-actions"><Link to="/contact" className="btn btn-gold">Book a site survey</Link><Link to="/products" className="hf-link">See the range &rarr;</Link></div>
+              <div className="hf-actions"><Link to="/contact" className="btn btn-gold">Book a site survey</Link><Link to="/products" className="hf-link">See our products &rarr;</Link></div>
             </div>
             <img className="hf-photo" src={asset('/assets/photos/inverter-batteries.jpg')} alt="A hybrid inverter with four lithium batteries installed on a wall" loading="lazy" />
             <ol className="hf-flow" aria-label="How the system works">

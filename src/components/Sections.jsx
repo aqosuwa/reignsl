@@ -120,7 +120,7 @@ export function CTA() {
     <section className="cta">
       <Reveal className="wrap">
         <h2>Customer, dealer, installer or investor?</h2>
-        <p>Tell us how you&rsquo;d like to work with REIGN.</p>
+        <p>Tell us how you&rsquo;d like to work with REIGN Energy.</p>
         <Link to="/contact" className="btn btn-gold">Get in touch</Link>
       </Reveal>
     </section>

@@ -9,7 +9,7 @@ import Social from '../components/Social.jsx'
 const roles = ['Customer', 'Dealer or installer', 'Investor or partner', 'Other']
 
 export default function Contact() {
-  usePageMeta('Contact | REIGN', 'Get in touch with REIGN.')
+  usePageMeta('Contact | REIGN Energy', 'Get in touch with REIGN Energy.')
   const [params] = useSearchParams()
   const initial = roles.includes(params.get('role')) ? params.get('role') : roles[0]
   const product = (params.get('product') || '').slice(0, 60)
@@ -23,7 +23,7 @@ export default function Contact() {
       setMsg('Please fill in your name, a valid email and a message.')
       return
     }
-    const subject = `REIGN enquiry: ${form.role}`
+    const subject = `REIGN Energy enquiry: ${form.role}`
     const body = `${form.message}\n\n${form.name}\n${form.email}`
     setMsg('Sending...')
     try {
