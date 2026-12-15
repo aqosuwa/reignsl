@@ -1,21 +1,12 @@
 import { useState } from 'react'
-import { Link } from 'react-router-dom'
 import { asset } from '../asset.js'
 import { ecoflow, ecoPhoto } from '../ecoflow.js'
+import ProductCard from '../components/ProductCard.jsx'
 import Reveal from '../components/Reveal.jsx'
 import usePageMeta from '../components/usePageMeta.js'
 import { CTA } from '../components/Sections.jsx'
 
-export function EcoCard({ item: [id, name, spec] }) {
-  return (
-    <Link to={`/contact?product=${encodeURIComponent('EcoFlow ' + name)}`} className="ef-card">
-      <span className="ef-stage"><img src={ecoPhoto(id)} alt={`EcoFlow ${name}`} width="480" height="480" loading="lazy" /></span>
-      <b>{name}</b>
-      <span className="ef-spec">{spec}</span>
-      <span className="ef-ask">Get a quote &rarr;</span>
-    </Link>
-  )
-}
+export const EcoCard = ({ item: [id, name, spec] }) => <ProductCard brand="EcoFlow" name={name} spec={spec} src={ecoPhoto(id)} />
 
 export default function EcoFlow() {
   usePageMeta('EcoFlow range | REIGN Energy', 'EcoFlow power stations, solar generators, power banks and home energy products from REIGN Energy in Sierra Leone.')

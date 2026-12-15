@@ -6,6 +6,7 @@ import { useState } from 'react'
 import Reveal from '../components/Reveal.jsx'
 import usePageMeta from '../components/usePageMeta.js'
 import Batteries from '../components/Batteries.jsx'
+import PowerStations from '../components/PowerStations.jsx'
 import { PageHero, CTA } from '../components/Sections.jsx'
 
 const range = [
@@ -65,11 +66,12 @@ function RuntimeCalc() {
 }
 
 export default function Products() {
-  usePageMeta('Products | REIGN Energy', 'REIGN Energy 5, 10 and 16 kWh batteries, REIGN Power lithium generators and the EcoFlow range. Quiet, fuel-free power with a runtime estimator.')
+  usePageMeta('Products | REIGN Energy', 'REIGN Energy 5, 10 and 16 kWh batteries, portable power stations up to 6,000 W, folding solar panels and the EcoFlow range.')
   return (
     <>
-      <PageHero image={asset('/assets/photos/panel-closeup.jpg')} alt="Solar panel being fitted on a roof" eyebrow="Our products" title="Power for" accent="every need" lead="Wall and floor batteries from 5 to 16 kWh, and REIGN Power lithium generators in five sizes. No fuel, no noise, no fumes." />
+      <PageHero image={asset('/assets/photos/panel-closeup.jpg')} alt="Solar panel being fitted on a roof" eyebrow="Our products" title="Power for" accent="every need" lead="Wall and floor batteries from 5 to 16 kWh, portable power stations from 600 to 6,000 W, folding solar panels and the EcoFlow range." />
       <Batteries />
+      <PowerStations />
       <section className="ef-teaser">
         <div className="wrap">
           <Reveal className="ef-teaser-head">
