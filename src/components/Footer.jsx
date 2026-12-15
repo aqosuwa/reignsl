@@ -24,6 +24,7 @@ export default function Footer() {
           <nav className="ft-col" aria-label="Products">
             <h4>Products</h4>
             <Link to="/products">Batteries and generators</Link>
+            <Link to="/ecoflow">EcoFlow range</Link>
             <Link to="/energy">How it works</Link>
             <Link to="/contact">Request a quote</Link>
           </nav>

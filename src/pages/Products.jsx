@@ -1,4 +1,7 @@
 import { asset } from '../asset.js'
+import { Link } from 'react-router-dom'
+import { ecoflow } from '../ecoflow.js'
+import { EcoCard } from './EcoFlow.jsx'
 import { useState } from 'react'
 import Reveal from '../components/Reveal.jsx'
 import usePageMeta from '../components/usePageMeta.js'
@@ -12,6 +15,7 @@ const range = [
   { name: 'Power Business', wh: 5120, w: 3000, fill: 76, tags: ['Refrigeration', 'Shops', 'Offices'], use: 'Shops, offices and refrigeration. Larger homes and SMEs.', order: true },
   { name: 'Power Industrial', wh: 15360, w: 8000, fill: 100, tags: ['Commercial', 'Critical loads'], use: 'Engineered fixed installations for commercial and critical loads.', order: true },
 ]
+const ecoPicks = ['river-3', 'delta-3-plus', 'delta-pro-3', 'rapid-25000'].map(id => ecoflow.flatMap(g => g.items).find(i => i[0] === id))
 const fmt = n => n.toLocaleString('en-US')
 
 const sizes = [[400, 'Mini'], [1024, 'Home'], [2048, 'Plus'], [5120, 'Business']]
@@ -61,11 +65,24 @@ function RuntimeCalc() {
 }
 
 export default function Products() {
-  usePageMeta('Products | REIGN Energy', 'REIGN Energy 5, 10 and 16 kWh batteries, and REIGN Power lithium generators in five sizes. Quiet, fuel-free power with a runtime estimator.')
+  usePageMeta('Products | REIGN Energy', 'REIGN Energy 5, 10 and 16 kWh batteries, REIGN Power lithium generators and the EcoFlow range. Quiet, fuel-free power with a runtime estimator.')
   return (
     <>
       <PageHero image={asset('/assets/photos/panel-closeup.jpg')} alt="Solar panel being fitted on a roof" eyebrow="Our products" title="Power for" accent="every need" lead="Wall and floor batteries from 5 to 16 kWh, and REIGN Power lithium generators in five sizes. No fuel, no noise, no fumes." />
       <Batteries />
+      <section className="ef-teaser">
+        <div className="wrap">
+          <Reveal className="ef-teaser-head">
+            <div>
+              <p className="eyebrow">Also available</p>
+              <h2>The <em>EcoFlow</em> range</h2>
+              <p>Portable power stations, solar kits, power banks and more.</p>
+            </div>
+            <Link to="/ecoflow" className="btn">See all EcoFlow products</Link>
+          </Reveal>
+          <Reveal className="ef-grid">{ecoPicks.map(i => <EcoCard item={i} key={i[0]} />)}</Reveal>
+        </div>
+      </section>
       <section className="lg">
         <div className="wrap">
           <Reveal className="lg-card">
