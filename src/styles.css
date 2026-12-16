@@ -1329,3 +1329,9 @@ h1 em,h2 em,h3 em{font-style:normal;color:var(--gold)}
 .calc-sec .calc2{margin-top:0}
 .calc2 .seg button b{font-size:.92rem;line-height:1.25}
 .hf-copy>p.hf-note{margin-top:16px!important}
+/* product cards with several photos */
+.ef-views{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:-8px 0 14px}
+.ef-views button{padding:3px}
+a.ef-ask{text-decoration:none}
+a.ef-ask:hover{text-decoration:underline}
+@media (max-width:700px){.ef-views{gap:4px;margin:-6px 0 10px}.ef-views button{padding:2px;border-radius:6px}}

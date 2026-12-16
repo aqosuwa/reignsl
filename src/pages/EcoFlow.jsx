@@ -6,7 +6,7 @@ import Reveal from '../components/Reveal.jsx'
 import usePageMeta from '../components/usePageMeta.js'
 import { CTA } from '../components/Sections.jsx'
 
-export const EcoCard = ({ item: [id, name, spec] }) => <ProductCard brand="EcoFlow" name={name} spec={spec} src={ecoPhoto(id)} />
+export const EcoCard = ({ item: [id, name, spec] }) => <ProductCard brand="EcoFlow" name={name} spec={spec} srcs={[ecoPhoto(id)]} />
 
 export default function EcoFlow() {
   usePageMeta('EcoFlow range | REIGN Energy', 'EcoFlow power stations, solar generators, power banks and home energy products from REIGN Energy in Sierra Leone.')
