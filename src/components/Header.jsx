@@ -1,5 +1,5 @@
 import { asset } from '../asset.js'
-import { useState, useRef, useLayoutEffect, useCallback } from 'react'
+import { useState, useRef, useEffect, useLayoutEffect, useCallback } from 'react'
 import { NavLink, Link, useLocation } from 'react-router-dom'
 
 const links = [
@@ -14,7 +14,15 @@ const items = ['Powering Lives', 'Empowering Nations', 'Lithium batteries', 'Sol
 
 export default function Header() {
   const [open, setOpen] = useState(false)
+  const [compact, setCompact] = useState(false)
   const close = () => setOpen(false)
+  // On phones the moving strip slides away after a short scroll (see .compact in styles.css).
+  useEffect(() => {
+    const onScroll = () => setCompact(window.scrollY > 60)
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
   const { pathname } = useLocation()
   const bar = useRef(null)
   const glider = useRef(null)
@@ -34,7 +42,7 @@ export default function Header() {
     return () => window.removeEventListener('resize', toActive)
   }, [pathname, toActive])
   return (
-    <header className="site-header">
+    <header className={`site-header ${compact ? 'compact' : ''}`.trim()}>
       <div className="ticker" aria-hidden="true">
         <div className="ticker-track">
           {[0, 1].map(k => (

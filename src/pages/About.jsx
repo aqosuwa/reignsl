@@ -22,10 +22,10 @@ export default function About() {
       <section className="ab-intro">
         <div className="wrap ab-intro-grid">
           <Reveal className="ab-collage">
-            <img className="c1" src={P('shop-owner')} alt="Shop owner at his counter" />
-            <img className="c2" src={P('installer-kneeling')} alt="Installer fitting a panel" />
-            <img className="c3" src={P('cafe-owner')} alt="Café owner" />
-            <img className="c4" src={P('rooftops-aerial')} alt="Rooftops in a residential area" />
+            <img loading="lazy" className="c1" src={P('shop-owner')} alt="Shop owner at his counter" />
+            <img loading="lazy" className="c2" src={P('installer-kneeling')} alt="Installer fitting a panel" />
+            <img loading="lazy" className="c3" src={P('cafe-owner')} alt="Café owner" />
+            <img loading="lazy" className="c4" src={P('rooftops-aerial')} alt="Rooftops in a residential area" />
           </Reveal>
           <Reveal>
             <h1>Powering lives, empowering nations</h1>
@@ -101,13 +101,13 @@ export default function About() {
             <p>Tell us what you are looking for and we will point you to the right person.</p>
             <Link to="/contact" className="btn">Contact us</Link>
           </div>
-          <img src={P('panel-lift')} alt="Panel being lifted onto a roof" />
+          <img loading="lazy" src={P('panel-lift')} alt="Panel being lifted onto a roof" />
         </Reveal>
       </section>
 
       <section className="wrap ab-cta-wrap">
         <Reveal className="ab-partner">
-          <img src={P('roof-technician')} alt="Technician on a rooftop" />
+          <img loading="lazy" src={P('roof-technician')} alt="Technician on a rooftop" />
           <div>
             <h2>Become a partner</h2>
             <p>Dealers, installers and investors: grow with REIGN Energy as we build from Sierra Leone outward.</p>

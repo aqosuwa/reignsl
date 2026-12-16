@@ -66,7 +66,7 @@ export default function Home() {
               <Link to="/energy" className="btn btn-gold btn-small">How it works</Link>
             </div>
             <div className="ic ic-photo">
-              <img src={asset('/assets/photos/rooftops-aerial.jpg')} alt="Rooftops in a residential neighbourhood" />
+              <img loading="lazy" src={asset('/assets/photos/rooftops-aerial.jpg')} alt="Rooftops in a residential neighbourhood" />
             </div>
             <div className="ic ic-stat">
               <strong>SL</strong>
@@ -83,7 +83,7 @@ export default function Home() {
           <Reveal className="hp-grid">
             {batteries.map(b => (
               <Link to="/products" className="div-card hp" key={b.id}>
-                <div className="bt-stage"><img src={photo(b.id, 0)} alt={`${b.name} battery`} width="900" height="900" /></div>
+                <div className="bt-stage"><img loading="lazy" src={photo(b.id, 0)} alt={`${b.name} battery`} width="900" height="900" /></div>
                 <h3>{b.name.replace(' kWh', '\u00a0kWh')}</h3>
                 <p>{b.use}</p>
                 <span className="div-go">See details &rarr;</span>
@@ -118,7 +118,7 @@ export default function Home() {
           <Reveal className="svc-list-photo">
             <div className="swap">
               {WORK_PHOTOS.map(([src, alt], i) => (
-                <img key={src} src={asset(src)} alt={on === i ? alt : ''} aria-hidden={on !== i} className={on === i ? 'on' : ''} />
+                <img loading="lazy" key={src} src={asset(src)} alt={on === i ? alt : ''} aria-hidden={on !== i} className={on === i ? 'on' : ''} />
               ))}
             </div>
           </Reveal>
@@ -137,7 +137,7 @@ export default function Home() {
               ['For small businesses', 'Cafes, salons and workshops that cannot afford to stop when the grid does.', '/assets/photos/cafe-owner.jpg', 'A small business owner at work', '/products'],
             ].map(([t, d, img, alt, to]) => (
               <Link to={to} className="pc" key={t}>
-                <img src={asset(img)} alt={alt} />
+                <img loading="lazy" src={asset(img)} alt={alt} />
                 <div><b>{t}</b><span>{d}</span></div>
               </Link>
             ))}
@@ -146,7 +146,7 @@ export default function Home() {
               <Link to="/contact" className="btn btn-small">Talk to us</Link>
             </div>
             <Link to="/energy" className="pc pc-wide">
-              <img src={asset('/assets/photos/installer-kneeling.jpg')} alt="Installer tightening a solar panel clamp on a rooftop" />
+              <img loading="lazy" src={asset('/assets/photos/installer-kneeling.jpg')} alt="Installer tightening a solar panel clamp on a rooftop" />
               <div><b>Installed properly</b><span>How we survey, install and hand over a system.</span></div>
             </Link>
           </Reveal>
@@ -162,7 +162,7 @@ export default function Home() {
       <section className="faq">
         <div className="wrap faq-grid">
           <Reveal className="faq-photo">
-            <img src={asset('/assets/photos/freetown-hillside.jpg')} alt="Freetown homes on a hillside at dusk" />
+            <img loading="lazy" src={asset('/assets/photos/freetown-hillside.jpg')} alt="Freetown homes on a hillside at dusk" />
           </Reveal>
           <Reveal>
             <h2>Questions <em>people ask</em></h2>

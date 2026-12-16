@@ -165,7 +165,7 @@ export default function Energy() {
             </ul>
           </Reveal>
           <Reveal className="svc-list-photo">
-            <img src={asset('/assets/photos/roof-technician.jpg')} alt="Technician connecting solar panel cables on a rooftop" />
+            <img loading="lazy" src={asset('/assets/photos/roof-technician.jpg')} alt="Technician connecting solar panel cables on a rooftop" />
           </Reveal>
         </div>
         <div className="wrap">

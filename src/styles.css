@@ -1335,3 +1335,121 @@ h1 em,h2 em,h3 em{font-style:normal;color:var(--gold)}
 a.ef-ask{text-decoration:none}
 a.ef-ask:hover{text-decoration:underline}
 @media (max-width:700px){.ef-views{gap:4px;margin:-6px 0 10px}.ef-views button{padding:2px;border-radius:6px}}
+
+/* =====================================================================
+   Phones and small tablets
+   ===================================================================== */
+@media (max-width:900px){
+  /* header: the moving strip slides away once you scroll */
+  .site-header{transition:transform .25s ease}
+  .site-header .ticker{height:38px;padding:0;line-height:38px}
+  .site-header.compact{transform:translateY(-39px)}
+  .site-header .nav{max-height:calc(100vh - 105px);max-height:calc(100dvh - 105px);overflow-y:auto;gap:12px}
+  .nav-bar a:not(.btn){padding:12px 15px;font-size:1rem}
+  /* readable labels */
+  .eyebrow,.ft-col h4,.div-tag,.pr-flag,.bt-spec dt,.calc2-result span,.sc-label,.when{font-size:.78rem}
+  .btn-small{font-size:.8rem}
+  /* comfortable tap areas */
+  .ft-col{gap:4px}
+  .ft-col h4{margin-bottom:6px}
+  .ft-col a:not(.social a),.ft-loc{padding:8px 0}
+  .textlink{padding-top:10px}
+  .card .link,.ef-card .ef-ask,.hf-link{padding:10px 0}
+  .ef-spec{margin-bottom:6px}
+  .apply-line a{display:inline-block;padding:8px 0}
+  .faq details{padding:0}
+  .faq summary{align-items:center;padding:16px 0}
+  .faq details p{margin:0 0 18px}
+  .calc2-form input[type=range]{height:32px;padding:12px 0;background-clip:content-box;border-radius:0}
+}
+@media (hover:none){
+  /* no hover on touch screens, so keep every row fully readable */
+  .svc-list-grid:has(.rows li.on) .rows li:not(.on) .row-t b{opacity:1}
+}
+@media (max-width:700px){
+  /* one clean 18px margin each side */
+  .wrap{width:calc(100% - 36px);padding-inline:0}
+  .site-header .wrap{width:100%;padding:0 18px}
+  .hero2{margin-inline:10px}
+  .hero3,.hero4{padding-inline:18px}
+  .vm{margin-inline:10px}
+  .vm .wrap{width:calc(100% - 40px)}
+  .apply .wrap{padding-inline:0}
+  /* buttons fill the row */
+  .hero3-actions .btn,.hf-actions .btn{flex:1 1 auto;text-align:center}
+  /* numbered cards: number beside the text, not above it */
+  .ab-card{display:grid;grid-template-columns:40px minmax(0,1fr);column-gap:14px;padding:18px!important}
+  .ab-ico{grid-row:1/3;margin:0!important}
+  .ab-card h3{align-self:center;margin:0 0 4px!important}
+  .ab-card p{grid-column:2}
+  .ab-why-grid,.hyb-grid,.pillar-grid,.uses,.chain-grid{gap:12px}
+  .pillar{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:12px;align-items:baseline;padding:18px}
+  .pillar .num{margin:0}
+  .pillar p{grid-column:1/-1;margin-top:8px}
+  .use{padding:18px!important}
+  .timeline{gap:22px}
+  .timeline li{padding:22px 18px 18px}
+  /* About opens with words, photos follow */
+  .ab-collage{order:2;grid-template-rows:130px 100px 120px;gap:10px}
+  .ab-intro-grid{gap:26px}
+  .ab-intro{margin-top:105px;padding-top:34px}
+  .chain{margin-top:0}
+  .chain-card img{aspect-ratio:16/10}
+  .ab-cta img{height:200px}
+  /* home battery cards: photo left, words right */
+  .hp-grid{max-width:none;gap:12px}
+  .hp{display:grid;grid-template-columns:112px minmax(0,1fr);column-gap:16px;padding:12px}
+  .hp .bt-stage{grid-row:1/4;padding:8px;align-self:center}
+  .hp .bt-stage img{filter:none}
+  .hp h3{margin:4px 0;font-size:1.12rem}
+  .hp p{margin:0 0 6px;font-size:.94rem;line-height:1.45}
+  .ic{min-height:230px}
+  .ic-photo{min-height:0;height:210px}
+  .ic-stat strong{font-size:4.4rem}
+  .pc{min-height:270px}
+  .bt-grid{max-width:none}
+  .bt{padding:14px}
+  .bt-stage{padding:12px}
+  /* product photo buttons: tall enough for a thumb */
+  .ef-views button{height:42px;display:grid;place-items:center}
+  .ef-card b{overflow-wrap:anywhere}
+  .stat-sec{margin-bottom:36px}
+  .sc,.sc-main{min-height:0;padding:22px}
+  .sc-main strong{font-size:4rem}
+  .sc strong{font-size:3.2rem}
+  .two-col{gap:28px;margin-top:32px}
+  .numbers{margin-top:26px;padding-top:22px}
+}
+@media (max-width:520px){
+  .stat-right{grid-template-columns:1fr 1fr}
+  .sc:not(.sc-main){padding:18px}
+}
+@media (max-width:359px){
+  .brand{letter-spacing:.24em}
+  .hero4-h1{font-size:2rem}
+}
+@media (max-width:900px){
+  h3,.calc2-left h3{line-height:1.25}
+  /* comparison table: say which line is which once the column titles are hidden */
+  .cmp-row:not(.cmp-head) span:nth-child(2),.cmp-row:not(.cmp-head) span:nth-child(3){display:grid;grid-template-columns:88px minmax(0,1fr);gap:10px;align-items:baseline}
+  .cmp-row:not(.cmp-head) span:nth-child(2)::before{content:"Lithium";color:var(--gold-3)}
+  .cmp-row:not(.cmp-head) span:nth-child(3)::before{content:"Generator"}
+  .cmp-row span:nth-child(2)::before,.cmp-row span:nth-child(3)::before{font-size:.86rem;font-weight:600}
+}
+/* tablets held upright: use the width instead of stacking everything */
+@media (min-width:701px) and (max-width:900px){
+  .hp-grid{grid-template-columns:repeat(3,minmax(0,1fr));max-width:none;gap:14px}
+  .hp{padding:14px}
+  .hp h3{font-size:1.1rem}
+  .intro-grid,.purpose-grid{grid-template-columns:1fr 1fr}
+  .ic-photo{order:3;grid-column:1/-1;height:300px;min-height:0}
+  .pc-text{grid-column:1/-1;flex-direction:row;align-items:center;justify-content:space-between;gap:24px}
+  .pc-text .btn{align-self:center;flex-shrink:0}
+  .chain{margin-top:0}
+  .bt-grid{max-width:none}
+  .bt{display:grid;grid-template-columns:300px minmax(0,1fr);column-gap:28px;align-content:start}
+  .bt-stage{grid-row:1/6;align-self:start}
+  .bt .bt-views{grid-column:1;grid-row:6;margin:10px 0 0}
+  .bt .btn{grid-column:2;grid-row:6;align-self:center}
+  .hero4-visual img{width:64%}
+}
