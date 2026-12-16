@@ -9,24 +9,22 @@ import Batteries from '../components/Batteries.jsx'
 import PowerStations from '../components/PowerStations.jsx'
 import { PageHero, CTA } from '../components/Sections.jsx'
 
-const range = [
-  { name: 'Power Mini', wh: 400, w: 400, fill: 18, tags: ['Lights', 'Phones', 'Router'], use: 'Lights, phones, router and a fan. The essentials, kept on.' },
-  { name: 'Power Home', wh: 1024, w: 1000, fill: 34, tags: ['TV', 'Fans', 'Lighting'], use: 'Lighting, TV, router and fans for households and kiosks.' },
-  { name: 'Power Plus', wh: 2048, w: 2000, fill: 52, tags: ['Small fridge', 'TV', 'Router'], use: 'Home essentials plus a small fridge, for medium homes and shops.', featured: true },
-  { name: 'Power Business', wh: 5120, w: 3000, fill: 76, tags: ['Refrigeration', 'Shops', 'Offices'], use: 'Shops, offices and refrigeration. Larger homes and SMEs.', order: true },
-  { name: 'Power Industrial', wh: 15360, w: 8000, fill: 100, tags: ['Commercial', 'Critical loads'], use: 'Engineered fixed installations for commercial and critical loads.', order: true },
-]
 const ecoPicks = ['river-3', 'delta-3-plus', 'delta-pro-3', 'rapid-25000'].map(id => ecoflow.flatMap(g => g.items).find(i => i[0] === id))
-const fmt = n => n.toLocaleString('en-US')
 
-const sizes = [[400, 'Mini'], [1024, 'Home'], [2048, 'Plus'], [5120, 'Business']]
+// [capacity in Wh, name, most it can run in W]. Wall and floor batteries depend on the inverter fitted, so they have no limit here.
+const sizes = [
+  [512, 'P800', 800], [1004, 'E600', 600], [2008, 'E1200', 1200], [2048, 'P3200', 3200],
+  [5120, 'SE6000', 6000], [5000, '5 kWh battery'], [10000, '10 kWh battery'], [16000, '16 kWh battery'],
+]
 const loads = [['Lights + phone', 40], ['TV + router', 120], ['Small fridge', 150], ['Shop essentials', 400]]
 
 function RuntimeCalc() {
-  const [wh, setWh] = useState(1024)
+  const [wh, setWh] = useState(2048)
   const [load, setLoad] = useState(250)
   const hrs = (wh * 0.85) / load
   const result = hrs >= 48 ? '2+ days' : hrs < 1 ? `${Math.round(hrs * 60)} min` : `${hrs.toFixed(1)} hrs`
+  const unit = sizes.find(u => u[0] === wh)
+  const tooMuch = unit[2] && load > unit[2]
   const pct = Math.min(100, (hrs / 48) * 100)
   return (
     <Reveal className="calc2">
@@ -36,14 +34,14 @@ function RuntimeCalc() {
         <p>Pick a size and the load you want to power. We will show roughly how long it keeps going.</p>
         <div className="calc2-result" aria-live="polite">
           <span>Approximate runtime</span>
-          <strong>{result}</strong>
-          <div className="calc2-bar"><i style={{ width: `${Math.max(3, pct)}%` }} /></div>
-          <small>{wh.toLocaleString('en-US')} Wh at {load} W</small>
+          <strong>{tooMuch ? 'Too much' : result}</strong>
+          <div className="calc2-bar"><i style={{ width: tooMuch ? 0 : `${Math.max(3, pct)}%` }} /></div>
+          <small>{tooMuch ? `The ${unit[1]} runs up to ${unit[2].toLocaleString('en-US')} W. Choose a bigger unit or a smaller load.` : `${wh.toLocaleString('en-US')} Wh at ${load} W`}</small>
         </div>
       </div>
       <form className="calc2-form" onSubmit={e => e.preventDefault()}>
         <fieldset>
-          <legend>Power unit</legend>
+          <legend>Power station or battery</legend>
           <div className="seg">
             {sizes.map(([v, n]) => (
               <button type="button" key={v} className={wh === v ? 'on' : ''} onClick={() => setWh(v)}>
@@ -60,7 +58,7 @@ function RuntimeCalc() {
           </div>
         </fieldset>
       </form>
-      <p className="fine">Estimate = capacity × 0.85 ÷ average load. Indicative only; it does not include battery ageing, idle use or motor start-up surges (fridges, pumps). Kettles, irons, cookers and air conditioners draw too much for the smaller units.</p>
+      <p className="fine">Estimate = capacity × 0.85 ÷ average load. Indicative only; it does not include battery ageing, idle use or motor start-up surges (fridges, pumps). Kettles, irons, cookers and air conditioners draw too much for the smaller units. Batteries also need an inverter that can handle the load.</p>
     </Reveal>
   )
 }
@@ -89,49 +87,23 @@ export default function Products() {
         <div className="wrap">
           <Reveal className="lg-card">
             <div>
-              <p className="eyebrow gold">Lithium generators</p>
+              <p className="eyebrow gold">Why lithium</p>
               <h2>A generator with <em>no fuel</em></h2>
-              <p>REIGN Power is a lithium generator: a battery and inverter in one unit that keeps your lights, fridge and router running when the grid goes off. It stores power instead of burning fuel, so it is quiet and produces no exhaust fumes.</p>
+              <p>A power station is a battery and inverter in one unit. It keeps your lights, fridge and router running when the grid goes off. It stores power instead of burning fuel, so it is quiet and produces no exhaust fumes.</p>
             </div>
             <ul>
               <li><b>No fuel</b><span>No petrol to buy, carry or store.</span></li>
               <li><b>Silent and clean</b><span>No engine noise or exhaust fumes.</span></li>
               <li><b>Charge three ways</b><span>Grid, solar panels, or a petrol generator as backup.</span></li>
-              <li><b>Five sizes</b><span>From a phone charger to a workshop, sized to what you run.</span></li>
+              <li><b>A size for every need</b><span>From 600 W to 6,000 W, sized to what you run.</span></li>
             </ul>
-            <small>A lithium generator stores electricity and does not make it. It must be recharged from the grid, solar or a backup generator.</small>
+            <small>A power station stores electricity and does not make it. It must be recharged from the grid, solar or a backup generator.</small>
           </Reveal>
         </div>
       </section>
 
-      <section className="range">
+      <section className="range calc-sec">
         <div className="wrap">
-          <div className="pr-grid">
-            {range.map((p, i) => (
-              <Reveal as="article" className={`pr ${p.featured ? 'pr-feat' : ''} ${i > 2 ? 'pr-wide' : ''}`} key={p.name}>
-                <header className="pr-top">
-                  <span className="pr-n">{String(i + 1).padStart(2, '0')}</span>
-                  {p.featured ? <span className="pr-flag">Most popular</span> : p.order ? <span className="pr-flag alt">Made to order</span> : <span className="pr-flag alt">Ready to install</span>}
-                </header>
-                <div className="pr-stage">
-                  <div className="unit" style={{ '--h': `${96 + p.fill * 0.85}px`, '--w': `${70 + p.fill * 0.55}px` }}>
-                    <span className="u-handle" />
-                    <span className="u-screen"><i style={{ width: `${Math.max(18, p.fill)}%` }} /></span>
-                    <b className="u-name">REIGN</b>
-                    <span className="u-ports"><i /><i /><i /></span>
-                  </div>
-                </div>
-                <h3>{p.name}</h3>
-                <p className="pr-use">{p.use}</p>
-                <dl className="pr-spec">
-                  <div><dt>Capacity</dt><dd>{fmt(p.wh)}<small> Wh</small></dd></div>
-                  <div><dt>Output</dt><dd>{fmt(p.w)}<small> W</small></dd></div>
-                </dl>
-                <ul className="pr-tags">{p.tags.map(t => <li key={t}>{t}</li>)}</ul>
-              </Reveal>
-            ))}
-          </div>
-          <Reveal as="p" className="source">Specifications shown are design targets for the planned range. Final models, performance and availability will be confirmed at launch.</Reveal>
           <RuntimeCalc />
         </div>
       </section>

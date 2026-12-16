@@ -151,9 +151,9 @@ export default function Home() {
             </Link>
           </Reveal>
           <Reveal className="numbers">
-            <div><strong>5</strong><span>generator sizes</span></div>
+            <div><strong>10</strong><span>power station models</span></div>
             <div><strong>3</strong><span>ways to charge: grid, solar, generator</span></div>
-            <div><strong>16 kWh</strong><span>largest battery</span></div>
+            <div><strong>16 kWh</strong><span>largest single battery</span></div>
             <div><strong>4</strong><span>cities: Freetown, Bo, Kenema, Makeni</span></div>
           </Reveal>
         </div>

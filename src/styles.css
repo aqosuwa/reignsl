@@ -1325,3 +1325,7 @@ h1 em,h2 em,h3 em{font-style:normal;color:var(--gold)}
 .ps-sub{margin:44px 0 20px;font-size:1.35rem;letter-spacing:-.01em}
 .ps .source{margin-top:22px}
 @media (max-width:900px){.ps{padding:40px 0 16px}.ps-sub{margin:32px 0 16px}}
+/* runtime estimator on its own */
+.calc-sec .calc2{margin-top:0}
+.calc2 .seg button b{font-size:.92rem;line-height:1.25}
+.hf-copy>p.hf-note{margin-top:16px!important}

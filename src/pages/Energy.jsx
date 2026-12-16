@@ -20,10 +20,10 @@ const quality = [
 ]
 
 export default function Energy() {
-  usePageMeta('How it works | REIGN Energy', 'REIGN Energy: affordable lithium generators and solar-ready power systems for homes, shops and businesses in Sierra Leone.')
+  usePageMeta('How it works | REIGN Energy', 'REIGN Energy: affordable lithium batteries, power stations and solar-ready power systems for homes, shops and businesses in Sierra Leone.')
   return (
     <>
-      <PageHero image={asset('/assets/photos/panel-lift.jpg')} alt="Installer lifting a solar panel on a rooftop" eyebrow="How it works" title="Power where" accent="it matters" lead="Rechargeable, solar-ready lithium generators for homes, shops and businesses: battery power with no fuel, no noise and no fumes. Powering Lives. Empowering Nations." />
+      <PageHero image={asset('/assets/photos/panel-lift.jpg')} alt="Installer lifting a solar panel on a rooftop" eyebrow="How it works" title="Power where" accent="it matters" lead="Rechargeable, solar-ready lithium batteries and power stations for homes, shops and businesses: battery power with no fuel, no noise and no fumes. Powering Lives. Empowering Nations." />
 
       <section className="energy">
         <div className="wrap">
@@ -115,12 +115,12 @@ export default function Energy() {
             <div className="hf-copy">
               <span className="div-tag">Made to order</span>
               <h3>Hybrid installations for businesses</h3>
-              <p>Power Business and Power Industrial are complete hybrid systems: a large lithium battery, a hybrid inverter, solar panels and a backup generator input working together. We survey your site first and size the system to your loads.</p>
+              <p>A hybrid system brings together large lithium batteries, a hybrid inverter, solar panels and a backup generator input. We survey your site first and size the system to your loads.</p>
               <div className="hf-specs">
-                <div><b>Power Business</b><strong>5,120 Wh</strong><span>3,000 W</span></div>
-                <div><b>Power Industrial</b><strong>15,360 Wh</strong><span>8,000 W</span></div>
+                <div><b>SE6000</b><strong>6,000 W</strong><span>5.1 to 20.5 kWh</span></div>
+                <div><b>Batteries</b><strong>5 to 16 kWh</strong><span>Wall or floor</span></div>
               </div>
-              <p className="hf-note">Industrial targets a 5 to 8 kW hybrid charging input and 4 to 8 kW of solar. Figures are design targets, not verified manufacturer models.</p>
+              <p className="hf-note">We choose the inverter and the amount of solar after the site survey.</p>
               <div className="hf-actions"><Link to="/contact" className="btn btn-gold">Book a site survey</Link><Link to="/products" className="hf-link">See our products &rarr;</Link></div>
             </div>
             <img className="hf-photo" src={asset('/assets/photos/inverter-batteries.jpg')} alt="A hybrid inverter with four lithium batteries installed on a wall" loading="lazy" />
